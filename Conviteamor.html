@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Convite Surpresa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7ecec;
+        --bg-deep: #efdcdc;
+        --card: #fffafa;
+        --ink: #3d1f26;
+        --ink-soft: #7a5560;
+        --rose: #b23a5b;
+        --rose-deep: #8e2743;
+        --rose-soft: #f6d9e0;
+        --gold: #b98a2f;
+        --gold-soft: #f3e5c3;
+        --line: #e8ccd2;
+        --error: #b3261e;
+        --ok: #2e7d4f;
+        --shadow: 0 18px 50px rgba(142, 39, 67, 0.18);
+        --frame: #2b1219;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221418;
+          --bg-deep: #1a0f13;
+          --card: #2e1b21;
+          --ink: #f6e3e7;
+          --ink-soft: #c9a3ad;
+          --rose: #e0688a;
+          --rose-deep: #c94f73;
+          --rose-soft: #472631;
+          --gold: #d9ab4e;
+          --gold-soft: #42351c;
+          --line: #4c2c35;
+          --error: #ff9d94;
+          --ok: #7ed6a5;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+          --frame: #0d0709;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg-deep);
+        color: var(--ink);
+        min-height: 100dvh;
+      }
+      button, input { min-height: 48px; font-family: inherit; }
+
+      /* ---------- Phone frame on wide screens, full-bleed on phones ---------- */
+      .stage {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(600px 400px at 15% 10%, var(--rose-soft), transparent 65%),
+          radial-gradient(700px 500px at 90% 90%, var(--gold-soft), transparent 60%),
+          var(--bg-deep);
+        padding: 0;
+      }
+      .phone {
+        width: 100%;
+        max-width: 430px;
+        min-height: 100dvh;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (min-width: 560px) {
+        .stage { padding: 28px 16px; }
+        .phone {
+          min-height: min(880px, calc(100dvh - 56px));
+          border-radius: 44px;
+          border: 10px solid var(--frame);
+          box-shadow: var(--shadow);
+        }
+      }
+
+      .scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 28px 22px 40px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* ---------- Screens ---------- */
+      .screen { display: none; }
+      .screen.active { display: block; animation: rise 0.45s ease both; }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .screen.active { animation: none; }
+        .heart-float { animation: none !important; }
+      }
+
+      /* ---------- Intro ---------- */
+      .intro { text-align: center; padding-top: 5vh; }
+      .seal {
+        width: 92px; height: 92px; margin: 0 auto 22px;
+        border-radius: 50%;
+        background: var(--rose);
+        color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 26px rgba(142, 39, 67, 0.35);
+        position: relative;
+      }
+      .seal::after {
+        content: ""; position: absolute; inset: 6px;
+        border: 1.5px dashed rgba(255,255,255,0.65); border-radius: 50%;
+      }
+      .seal svg { width: 42px; height: 42px; }
+      .kicker {
+        font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--gold); font-weight: 700; margin: 0 0 10px;
+      }
+      h1.display {
+        font-family: "Playfair Display", serif;
+        font-size: 2.35rem; line-height: 1.12; font-weight: 800;
+        margin: 0 0 14px;
+      }
+      h1.display em { color: var(--rose); font-style: italic; font-weight: 500; }
+      .lede { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; margin: 0 auto 26px; max-width: 32ch; }
+      .rules {
+        text-align: left; background: var(--card); border: 1px solid var(--line);
+        border-radius: 18px; padding: 16px 18px; margin: 0 0 26px;
+      }
+      .rules p { margin: 0 0 8px; font-weight: 700; font-size: 0.92rem; }
+      .rules ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; text-decoration: none;
+        background: var(--rose); color: #fff;
+        font-size: 1.02rem; font-weight: 700;
+        padding: 14px 26px; border-radius: 999px; min-height: 52px;
+        transition: transform 0.15s ease, background 0.15s ease;
+        width: 100%;
+      }
+      .btn:hover { background: var(--rose-deep); }
+      .btn:active { transform: scale(0.98); }
+      .btn.gold { background: var(--gold); }
+      .btn.ghost {
+        background: transparent; color: var(--rose);
+        border: 1.5px solid var(--rose);
+      }
+      .btn.small { width: auto; min-height: 44px; padding: 10px 20px; font-size: 0.94rem; }
+      .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn-row .btn { flex: 1 1 140px; }
+
+      /* ---------- Quiz ---------- */
+      .progress-wrap { margin-bottom: 26px; }
+      .progress-meta {
+        display: flex; justify-content: space-between; align-items: baseline;
+        font-size: 0.82rem; color: var(--ink-soft); font-weight: 500; margin-bottom: 8px;
+      }
+      .progress-meta strong { color: var(--rose); }
+      .bar { height: 8px; border-radius: 99px; background: var(--rose-soft); overflow: hidden; }
+      .bar > div {
+        height: 100%; background: var(--rose); border-radius: 99px;
+        transition: width 0.4s ease; width: 0%;
+      }
+      .q-num {
+        font-family: "Playfair Display", serif; font-style: italic;
+        color: var(--gold); font-size: 1rem; margin: 0 0 6px;
+      }
+      h2.question {
+        font-family: "Playfair Display", serif;
+        font-size: 1.65rem; line-height: 1.25; font-weight: 700; margin: 0 0 8px;
+      }
+      .q-hint { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 20px; line-height: 1.5; }
+      .field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; }
+      .field input {
+        width: 100%; font-size: 1.05rem; padding: 14px 16px;
+        border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--card); color: var(--ink);
+      }
+      .field input:focus { outline: 2px solid var(--rose); outline-offset: 1px; border-color: var(--rose); }
+      .field input.invalid { border-color: var(--error); outline-color: var(--error); }
+      .error-msg {
+        display: none; color: var(--error); font-size: 0.88rem; font-weight: 500;
+        margin: 8px 0 0; line-height: 1.45;
+      }
+      .error-msg.show { display: block; }
+      .char-count { font-size: 0.78rem; color: var(--ink-soft); margin-top: 6px; text-align: right; }
+      .quiz-nav { display: flex; gap: 10px; margin-top: 26px; }
+      .quiz-nav .btn { flex: 1; }
+      .quiz-nav .btn.back { flex: 0 0 auto; width: auto; padding: 14px 18px; }
+      .shake { animation: shake 0.4s ease; }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-7px); }
+        40% { transform: translateX(7px); }
+        60% { transform: translateX(-5px); }
+        80% { transform: translateX(5px); }
+      }
+
+      /* ---------- Invitation ---------- */
+      .invite-card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 24px; padding: 28px 22px; text-align: center;
+        box-shadow: var(--shadow); position: relative; overflow: hidden;
+      }
+      .invite-card::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+        background: repeating-linear-gradient(90deg, var(--rose) 0 26px, var(--gold) 26px 52px);
+      }
+      .age-badge {
+        display: inline-flex; flex-direction: column; align-items: center;
+        border: 2px solid var(--gold); border-radius: 50%;
+        width: 96px; height: 96px; justify-content: center; margin: 6px 0 16px;
+        color: var(--gold);
+      }
+      .age-badge .n { font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 800; line-height: 1; }
+      .age-badge .t { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; }
+      .invite-name {
+        font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 800;
+        margin: 0 0 4px; line-height: 1.15;
+      }
+      .invite-sub { color: var(--ink-soft); margin: 0 0 20px; line-height: 1.55; }
+      .invite-facts { display: grid; gap: 10px; text-align: left; margin: 0 0 22px; }
+      .fact {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--bg); border: 1px solid var(--line);
+        border-radius: 14px; padding: 12px 14px;
+      }
+      .fact svg { flex: 0 0 22px; width: 22px; height: 22px; color: var(--rose); margin-top: 2px; }
+      .fact b { display: block; font-size: 0.95rem; }
+      .fact span { color: var(--ink-soft); font-size: 0.88rem; line-height: 1.45; }
+      .accepted-msg {
+        display: none; margin-top: 16px; padding: 14px;
+        border-radius: 14px; background: var(--rose-soft); color: var(--ink);
+        font-weight: 500; line-height: 1.55;
+      }
+      .accepted-msg.show { display: block; }
+
+      /* ---------- Sent note ---------- */
+      .sent-note { margin-top: 22px; text-align: center; }
+      .sent-note p { color: var(--ink-soft); line-height: 1.55; font-size: 0.95rem; margin: 0 0 12px; }
+
+      .heart-float {
+        position: absolute; pointer-events: none; z-index: 30;
+        animation: floatUp 1.6s ease-out forwards;
+      }
+      @keyframes floatUp {
+        0% { opacity: 1; transform: translateY(0) scale(0.6) rotate(0deg); }
+        100% { opacity: 0; transform: translateY(-190px) scale(1.25) rotate(24deg); }
+      }
+      .foot-note { text-align: center; color: var(--ink-soft); font-size: 0.8rem; margin-top: 30px; }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="scroll">
+
+          <!-- ============ TELA 1 · ABERTURA ============ -->
+          <section class="screen active" id="screen-intro">
+            <div class="intro">
+              <div class="seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>
+              </div>
+              <p class="kicker">Para Maria Eduarda</p>
+              <h1 class="display">Você tem um <em>convite</em> esperando…</h1>
+              <p class="lede">Mas ele está trancado. Para abrir, você precisa passar por um quiz rapidinho sobre o amor — sem colar, sem pular pergunta.</p>
+              <div class="rules">
+                <p>Como funciona</p>
+                <ul>
+                  <li>São 7 perguntas, uma de cada vez.</li>
+                  <li>Todas são obrigatórias.</li>
+                  <li>Cada resposta precisa ter mais de 3 caracteres — capricha!</li>
+                  <li>No fim, o convite aparece e suas respostas vão direto para quem te convidou — você não precisa tocar em mais nada.</li>
+                </ul>
+              </div>
+              <button class="btn" id="btn-start" type="button">Começar o quiz</button>
+              <p class="foot-note">Feito com carinho, só para você.</p>
+            </div>
+          </section>
+
+          <!-- ============ TELA 2 · QUIZ ============ -->
+          <section class="screen" id="screen-quiz" aria-live="polite">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>Quiz do amor</span>
+                <span>Pergunta <strong id="step-now">1</strong> de 7</span>
+              </div>
+              <div class="bar"><div id="bar-fill"></div></div>
+            </div>
+            <p class="q-num" id="q-num">Pergunta 1</p>
+            <h2 class="question" id="q-text"></h2>
+            <p class="q-hint" id="q-hint"></p>
+            <form id="quiz-form" novalidate>
+              <div class="field" id="field-wrap">
+                <label for="answer">Sua resposta</label>
+                <input type="text" id="answer" autocomplete="off" enterkeyhint="next" />
+                <p class="error-msg" id="error-msg" role="alert"></p>
+                <p class="char-count"><span id="char-now">0</span> caracteres · mínimo: mais de 3</p>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn ghost back" id="btn-back" type="button">Voltar</button>
+                <button class="btn" id="btn-next" type="submit">Próxima</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ============ TELA 3 · CONVITE ============ -->
+          <section class="screen" id="screen-invite">
+            <div class="invite-card">
+              <div class="age-badge" aria-label="23 anos">
+                <span class="n">23</span>
+                <span class="t">anos</span>
+              </div>
+              <p class="kicker">Convite de aniversário</p>
+              <h2 class="invite-name">Maria Eduarda</h2>
+              <p class="invite-sub">Você passou no quiz — então aqui vai: quero comemorar os seus 23 anos com uma viagem surpresa, só eu e você.</p>
+              <div class="invite-facts">
+                <div class="fact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                  <div><b>De 8 a 10 de janeiro de 2027</b><span>Sexta a domingo — já pode ir se preparando.</span></div>
+                </div>
+                <div class="fact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                  <div><b>Saída na sexta de manhã</b><span>Partimos por volta das 10h. O retorno é no domingo, depois do almoço.</span></div>
+                </div>
+                <div class="fact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                  <div><b>O destino é segredo</b><span>Não é truque: você só descobre no dia. Confia em mim.</span></div>
+                </div>
+                <div class="fact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7s-1.5-4-4.5-4S4 6.5 6 7.5 12 7 12 7zM12 7s1.5-4 4.5-4S20 6.5 18 7.5 12 7 12 7z"/></svg>
+                  <div><b>É o seu aniversário</b><span>23 anos merecem mais do que um jantar. Merecem uma história pra contar.</span></div>
+                </div>
+              </div>
+              <button class="btn gold" id="btn-accept" type="button">Aceito o convite!</button>
+              <div class="accepted-msg" id="accepted-msg">
+                Convite aceito! Agora é só contar os dias. Suas respostas do quiz foram enviadas automaticamente para quem te convidou — elas fazem parte do presente.
+              </div>
+            </div>
+
+            <div class="sent-note">
+              <p id="sent-status">Enviando suas respostas automaticamente para quem te convidou…</p>
+              <button class="btn ghost small" id="btn-resend" type="button" style="display:none;">Tentar enviar de novo</button>
+              <p class="foot-note">Quiz concluído · Convite desbloqueado</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var QUESTIONS = [
+          {
+            text: "Você já se apaixonou na escola?",
+            hint: "Pode ser sincera… ninguém vai mostrar isso para a professora.",
+            placeholder: "Ex.: Sim, uma vez no ensino médio…"
+          },
+          {
+            text: "Quantas vezes?",
+            hint: "Se for número, escreve por extenso para valer (ex.: “três vezes”).",
+            placeholder: "Ex.: Umas três vezes"
+          },
+          {
+            text: "Quem foi a pessoa mais gostosa que você conheceu na escola?",
+            hint: "Nome e sobrenome, se lembrar. Essa é clássica.",
+            placeholder: "Ex.: O menino da sala ao lado…"
+          },
+          {
+            text: "Já teve algum amor? Qual o nome dele?",
+            hint: "Aquele amor de verdade, que marcou.",
+            placeholder: "Ex.: Sim, o nome dele é…"
+          },
+          {
+            text: "Você acredita no amor verdadeiro?",
+            hint: "Responde com o coração — e com mais de 3 caracteres.",
+            placeholder: "Ex.: Acredito, e muito…"
+          },
+          {
+            text: "Quantas pessoas você já se relacionou?",
+            hint: "Sem julgamentos por aqui. Por extenso, se for número.",
+            placeholder: "Ex.: Só duas pessoas"
+          },
+          {
+            text: "Qual é o nome do seu único amor?",
+            hint: "A última é a mais importante. Pensa bem antes de responder…",
+            placeholder: "Ex.: O nome dele é…"
+          }
+        ];
+
+        var answers = [];
+        var current = 0;
+
+        var screens = {
+          intro: document.getElementById("screen-intro"),
+          quiz: document.getElementById("screen-quiz"),
+          invite: document.getElementById("screen-invite")
+        };
+        var stepNow = document.getElementById("step-now");
+        var barFill = document.getElementById("bar-fill");
+        var qNum = document.getElementById("q-num");
+        var qText = document.getElementById("q-text");
+        var qHint = document.getElementById("q-hint");
+        var input = document.getElementById("answer");
+        var errorMsg = document.getElementById("error-msg");
+        var charNow = document.getElementById("char-now");
+        var fieldWrap = document.getElementById("field-wrap");
+        var btnBack = document.getElementById("btn-back");
+        var btnNext = document.getElementById("btn-next");
+
+        function show(name) {
+          Object.keys(screens).forEach(function (k) {
+            screens[k].classList.toggle("active", k === name);
+          });
+          document.querySelector(".scroll").scrollTop = 0;
+        }
+
+        function showError(msg) {
+          errorMsg.textContent = msg;
+          errorMsg.classList.add("show");
+          input.classList.add("invalid");
+          fieldWrap.classList.remove("shake");
+          void fieldWrap.offsetWidth;
+          fieldWrap.classList.add("shake");
+          input.focus();
+        }
+        function clearError() {
+          errorMsg.classList.remove("show");
+          input.classList.remove("invalid");
+        }
+
+        function renderQuestion() {
+          var q = QUESTIONS[current];
+          stepNow.textContent = String(current + 1);
+          barFill.style.width = ((current) / QUESTIONS.length * 100) + "%";
+          qNum.textContent = "Pergunta " + (current + 1);
+          qText.textContent = q.text;
+          qHint.textContent = q.hint;
+          input.placeholder = q.placeholder;
+          input.value = answers[current] || "";
+          charNow.textContent = String(input.value.trim().length);
+          btnBack.style.visibility = current === 0 ? "hidden" : "visible";
+          btnNext.textContent = current === QUESTIONS.length - 1 ? "Ver meu convite" : "Próxima";
+          clearError();
+          setTimeout(function () { input.focus(); }, 60);
+        }
+
+        input.addEventListener("input", function () {
+          charNow.textContent = String(input.value.trim().length);
+          clearError();
+        });
+
+        document.getElementById("btn-start").addEventListener("click", function () {
+          current = 0;
+          show("quiz");
+          renderQuestion();
+        });
+
+        btnBack.addEventListener("click", function () {
+          if (current > 0) {
+            answers[current] = input.value;
+            current--;
+            renderQuestion();
+          }
+        });
+
+        document.getElementById("quiz-form").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var value = input.value.trim();
+          if (value.length === 0) {
+            showError("Essa resposta é obrigatória — o convite só abre com todas as 7 respondidas.");
+            return;
+          }
+          if (value.length <= 3) {
+            showError("Quase! A resposta precisa ter mais de 3 caracteres. Conta um pouquinho mais…");
+            return;
+          }
+          answers[current] = value;
+          if (current < QUESTIONS.length - 1) {
+            current++;
+            renderQuestion();
+          } else {
+            barFill.style.width = "100%";
+            finishQuiz();
+          }
+        });
+
+        /* Envio automático por e-mail (FormSubmit): assim que o quiz termina,
+           as respostas são POSTadas em segundo plano para o e-mail de quem
+           convidou — ela não precisa tocar em mais nada. */
+        var DEST_EMAIL = "gu200412g@gmail.com";
+        var sentOk = false;
+
+        function sendAnswers() {
+          var status = document.getElementById("sent-status");
+          var resend = document.getElementById("btn-resend");
+          var payload = {
+            _subject: "Respostas do Quiz do Amor — Maria Eduarda",
+            _template: "table",
+            _captcha: "false"
+          };
+          QUESTIONS.forEach(function (q, i) {
+            payload[(i + 1) + ". " + q.text] = answers[i] || "";
+          });
+          payload["Convite"] = "Aceito o convite surpresa de aniversário (8 a 10 de janeiro de 2027)";
+
+          status.textContent = "Enviando suas respostas automaticamente para quem te convidou…";
+          resend.style.display = "none";
+
+          return fetch("https://formsubmit.co/ajax/" + DEST_EMAIL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) { throw new Error("HTTP " + res.status); }
+            sentOk = true;
+            status.textContent = "Pronto! Suas respostas foram enviadas automaticamente para quem te convidou — você não precisa fazer mais nada.";
+          }).catch(function () {
+            status.textContent = "Suas respostas estão salvas aqui na página, mas o envio automático falhou. Toque no botão abaixo para tentar de novo — é rapidinho.";
+            resend.style.display = "inline-flex";
+          });
+        }
+
+        function finishQuiz() {
+          show("invite");
+          sendAnswers();
+        }
+
+        document.getElementById("btn-resend").addEventListener("click", function () {
+          if (!sentOk) { sendAnswers(); }
+        });
+
+        /* ---------- Confetti de corações ao aceitar ---------- */
+        function heartBurst(anchor) {
+          var phone = document.getElementById("phone");
+          var rect = anchor.getBoundingClientRect();
+          var phoneRect = phone.getBoundingClientRect();
+          var colors = ["#b23a5b", "#b98a2f", "#e0688a", "#8e2743"];
+          for (var i = 0; i < 22; i++) {
+            var s = document.createElement("span");
+            s.className = "heart-float";
+            s.textContent = "♥";
+            s.style.left = (rect.left - phoneRect.left + rect.width / 2 + (Math.random() * 160 - 80)) + "px";
+            s.style.top = (rect.top - phoneRect.top) + "px";
+            s.style.color = colors[i % colors.length];
+            s.style.fontSize = (14 + Math.random() * 18) + "px";
+            s.style.animationDelay = (Math.random() * 0.35) + "s";
+            phone.appendChild(s);
+            (function (el) { setTimeout(function () { el.remove(); }, 2400); })(s);
+          }
+        }
+
+        document.getElementById("btn-accept").addEventListener("click", function () {
+          document.getElementById("accepted-msg").classList.add("show");
+          this.textContent = "Convite aceito!";
+          this.disabled = true;
+          heartBurst(this);
+        });
+
+      })();
+    </script>
+  </body>
+</html>
