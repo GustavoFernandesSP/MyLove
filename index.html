@@ -104,7 +104,6 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .screen.active { animation: none; }
-        .heart-float { animation: none !important; }
       }
 
       /* ---------- Intro ---------- */
@@ -152,14 +151,13 @@
       }
       .btn:hover { background: var(--rose-deep); }
       .btn:active { transform: scale(0.98); }
+      .btn:disabled { opacity: 0.55; cursor: default; }
       .btn.gold { background: var(--gold); }
       .btn.ghost {
         background: transparent; color: var(--rose);
         border: 1.5px solid var(--rose);
       }
       .btn.small { width: auto; min-height: 44px; padding: 10px 20px; font-size: 0.94rem; }
-      .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-      .btn-row .btn { flex: 1 1 140px; }
 
       /* ---------- Quiz ---------- */
       .progress-wrap { margin-bottom: 26px; }
@@ -213,6 +211,7 @@
         background: var(--card); border: 1px solid var(--line);
         border-radius: 24px; padding: 28px 22px; text-align: center;
         box-shadow: var(--shadow); position: relative; overflow: hidden;
+        margin-top: 34px;
       }
       .invite-card::before {
         content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
@@ -220,9 +219,11 @@
       }
       .age-badge {
         display: inline-flex; flex-direction: column; align-items: center;
+        background: var(--card);
         border: 2px solid var(--gold); border-radius: 50%;
-        width: 96px; height: 96px; justify-content: center; margin: 6px 0 16px;
-        color: var(--gold);
+        width: 96px; height: 96px; justify-content: center; margin: -52px 0 14px;
+        color: var(--gold); position: relative; z-index: 2;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       }
       .age-badge .n { font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 800; line-height: 1; }
       .age-badge .t { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; }
@@ -230,35 +231,112 @@
         font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 800;
         margin: 0 0 4px; line-height: 1.15;
       }
-      .invite-sub { color: var(--ink-soft); margin: 0 0 20px; line-height: 1.55; }
-      .invite-facts { display: grid; gap: 10px; text-align: left; margin: 0 0 22px; }
-      .fact {
-        display: flex; gap: 12px; align-items: flex-start;
-        background: var(--bg); border: 1px solid var(--line);
-        border-radius: 14px; padding: 12px 14px;
+      .invite-sub { color: var(--ink-soft); margin: 0 0 18px; line-height: 1.55; }
+
+      /* ---------- Invite sections ---------- */
+      .invite-section { text-align: left; margin-top: 30px; }
+      .section-head { text-align: center; margin-bottom: 16px; }
+      .section-head h3 {
+        font-family: "Playfair Display", serif; font-size: 1.45rem; font-weight: 700;
+        margin: 0 0 4px; line-height: 1.25;
       }
-      .fact svg { flex: 0 0 22px; width: 22px; height: 22px; color: var(--rose); margin-top: 2px; }
-      .fact b { display: block; font-size: 0.95rem; }
-      .fact span { color: var(--ink-soft); font-size: 0.88rem; line-height: 1.45; }
-      .accepted-msg {
+      .section-head h3 em { color: var(--rose); font-style: italic; font-weight: 500; }
+      .section-head p { color: var(--ink-soft); font-size: 0.92rem; margin: 0; line-height: 1.5; }
+
+      /* O que você pode saber */
+      .know-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .know-tile {
+        background: var(--bg); border: 1px solid var(--line);
+        border-radius: 14px; padding: 14px;
+      }
+      .know-tile .lbl {
+        font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--gold); font-weight: 700; margin: 0 0 6px;
+      }
+      .know-tile b { display: block; font-size: 1rem; margin-bottom: 2px; line-height: 1.3; }
+      .know-tile span { display: block; color: var(--ink-soft); font-size: 0.86rem; line-height: 1.45; }
+      .know-tile .mystery {
+        font-family: "Playfair Display", serif; font-size: 1.55rem; font-weight: 800;
+        color: var(--rose); letter-spacing: 0.28em; line-height: 1.2;
+      }
+
+      /* Mini roteiro */
+      .day-block {
+        background: var(--bg); border: 1px solid var(--line);
+        border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+      }
+      .day-block:last-child { margin-bottom: 0; }
+      .day-block .when {
+        font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--gold); font-weight: 700; margin: 0 0 2px;
+      }
+      .day-block h4 {
+        font-family: "Playfair Display", serif; font-size: 1.18rem; font-weight: 700;
+        margin: 0 0 8px; line-height: 1.25;
+      }
+      .day-block ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; }
+
+      /* O que levar — checklist */
+      .pack-title { color: var(--ink) !important; font-weight: 700; font-size: 1rem !important; margin: 0 0 8px !important; }
+      .pack-count {
+        display: inline-flex; align-items: center;
+        background: var(--rose-soft); color: var(--ink);
+        border-radius: 999px; padding: 6px 16px;
+        font-weight: 700; font-size: 0.92rem; margin: 0 0 10px !important;
+      }
+      .pack-group {
+        background: var(--bg); border: 1px solid var(--line);
+        border-radius: 16px; padding: 16px 16px 6px; margin-bottom: 12px;
+      }
+      .pack-group h4 { margin: 0 0 6px; font-size: 0.98rem; }
+      .pack-list { list-style: none; margin: 0; padding: 0; }
+      .pack-list li { border-top: 1px dashed var(--line); }
+      .pack-list li:first-child { border-top: none; }
+      .pack-item {
+        display: flex; gap: 10px; align-items: flex-start;
+        width: 100%; background: none; border: none; cursor: pointer;
+        padding: 10px 0; min-height: 0; text-align: left;
+        font-size: 0.93rem; line-height: 1.5; color: var(--ink);
+      }
+      .pack-item .box {
+        flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px;
+        border-radius: 6px; border: 1.5px solid var(--rose);
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; transition: background 0.15s ease;
+      }
+      .pack-item .box svg { width: 13px; height: 13px; opacity: 0; transition: opacity 0.15s ease; }
+      .pack-item.done .box { background: var(--rose); }
+      .pack-item.done .box svg { opacity: 1; }
+      .pack-item.done .txt { color: var(--ink-soft); text-decoration: line-through; }
+      .pack-item small { display: block; color: var(--ink-soft); font-size: 0.82rem; text-decoration: none; }
+
+      /* Curiosa, né? */
+      .curious { text-align: center; margin-top: 34px; }
+      .curious h3 {
+        font-family: "Playfair Display", serif; font-size: 1.45rem; font-weight: 700;
+        margin: 0 0 6px; line-height: 1.25;
+      }
+      .curious h3 em { color: var(--rose); font-style: italic; font-weight: 500; }
+      .curious p { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; line-height: 1.55; }
+      .reveal-hint {
         display: none; margin-top: 16px; padding: 14px;
         border-radius: 14px; background: var(--rose-soft); color: var(--ink);
         font-weight: 500; line-height: 1.55;
       }
-      .accepted-msg.show { display: block; }
+      .reveal-hint.show { display: block; }
+
+      /* Fechamento */
+      .closing { text-align: center; margin-top: 34px; }
+      .closing p { font-size: 1rem; line-height: 1.6; margin: 0 0 10px; }
+      .closing .sign {
+        font-family: "Playfair Display", serif; font-style: italic;
+        color: var(--rose); font-size: 1.15rem; margin: 0;
+      }
 
       /* ---------- Sent note ---------- */
       .sent-note { margin-top: 22px; text-align: center; }
       .sent-note p { color: var(--ink-soft); line-height: 1.55; font-size: 0.95rem; margin: 0 0 12px; }
 
-      .heart-float {
-        position: absolute; pointer-events: none; z-index: 30;
-        animation: floatUp 1.6s ease-out forwards;
-      }
-      @keyframes floatUp {
-        0% { opacity: 1; transform: translateY(0) scale(0.6) rotate(0deg); }
-        100% { opacity: 0; transform: translateY(-190px) scale(1.25) rotate(24deg); }
-      }
       .foot-note { text-align: center; color: var(--ink-soft); font-size: 0.8rem; margin-top: 30px; }
     </style>
   </head>
@@ -275,14 +353,14 @@
               </div>
               <p class="kicker">Para Maria Eduarda</p>
               <h1 class="display">Você tem um <em>convite</em> esperando…</h1>
-              <p class="lede">Mas ele está trancado. Para abrir, você precisa passar por um quiz rapidinho sobre o amor — sem colar, sem pular pergunta.</p>
+              <p class="lede">Mas ele está trancado. Para abrir, você precisa passar por um quiz rapidinho sobre o amor — sem colar, sem pular pergunta. No fim, além do convite, tem até checklist do que levar na mala.</p>
               <div class="rules">
                 <p>Como funciona</p>
                 <ul>
                   <li>São 7 perguntas, uma de cada vez.</li>
                   <li>Todas são obrigatórias.</li>
                   <li>Cada resposta precisa ter mais de 3 caracteres — capricha!</li>
-                  <li>No fim, o convite aparece e suas respostas vão direto para quem te convidou — você não precisa tocar em mais nada.</li>
+                  <li>No fim, o convite aparece — com datas, roteiro e o checklist da mala — e suas respostas vão direto para quem te convidou. Você não precisa tocar em mais nada.</li>
                 </ul>
               </div>
               <button class="btn" id="btn-start" type="button">Começar o quiz</button>
@@ -326,27 +404,159 @@
               <p class="kicker">Convite de aniversário</p>
               <h2 class="invite-name">Maria Eduarda</h2>
               <p class="invite-sub">Você passou no quiz — então aqui vai: quero comemorar os seus 23 anos com uma viagem surpresa, só eu e você.</p>
-              <div class="invite-facts">
-                <div class="fact">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-                  <div><b>De 8 a 10 de janeiro de 2027</b><span>Sexta a domingo — já pode ir se preparando.</span></div>
+
+              <!-- O que você pode saber -->
+              <div class="invite-section" style="margin-top: 6px;">
+                <div class="section-head">
+                  <h3>O que você <em>pode saber</em></h3>
                 </div>
-                <div class="fact">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-                  <div><b>Saída na sexta de manhã</b><span>Partimos por volta das 10h. O retorno é no domingo, depois do almoço.</span></div>
-                </div>
-                <div class="fact">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                  <div><b>O destino é segredo</b><span>Não é truque: você só descobre no dia. Confia em mim.</span></div>
-                </div>
-                <div class="fact">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7s-1.5-4-4.5-4S4 6.5 6 7.5 12 7 12 7zM12 7s1.5-4 4.5-4S20 6.5 18 7.5 12 7 12 7z"/></svg>
-                  <div><b>É o seu aniversário</b><span>23 anos merecem mais do que um jantar. Merecem uma história pra contar.</span></div>
+                <div class="know-grid">
+                  <div class="know-tile">
+                    <p class="lbl">Saída</p>
+                    <b>Sexta, 08/01</b>
+                    <span>por volta das 10h da manhã</span>
+                  </div>
+                  <div class="know-tile">
+                    <p class="lbl">Volta</p>
+                    <b>Domingo, 10/01</b>
+                    <span>chegamos em casa à tarde</span>
+                  </div>
+                  <div class="know-tile">
+                    <p class="lbl">Motivo</p>
+                    <b>Seu aniversário</b>
+                    <span>23 anos merecem festa</span>
+                  </div>
+                  <div class="know-tile">
+                    <p class="lbl">Destino</p>
+                    <span class="mystery">? ? ?</span>
+                  </div>
                 </div>
               </div>
-              <button class="btn gold" id="btn-accept" type="button">Aceito o convite!</button>
-              <div class="accepted-msg" id="accepted-msg">
-                Convite aceito! Agora é só contar os dias. Suas respostas do quiz foram enviadas automaticamente para quem te convidou — elas fazem parte do presente.
+
+              <!-- Mini roteiro -->
+              <div class="invite-section">
+                <div class="section-head">
+                  <h3>Mini <em>roteiro</em></h3>
+                </div>
+
+                <div class="day-block">
+                  <p class="when">Sexta · 08 de janeiro</p>
+                  <h4>Pé na estrada</h4>
+                  <ul>
+                    <li>10h — saída, com playlist boa e paradas no caminho</li>
+                    <li>Meio da tarde — chegada e acomodação no nosso cantinho</li>
+                    <li>Passeio leve pra conhecer o entorno</li>
+                    <li>Jantar especial de boas-vindas</li>
+                  </ul>
+                </div>
+
+                <div class="day-block">
+                  <p class="when">Sábado · 09 de janeiro</p>
+                  <h4>O grande dia</h4>
+                  <ul>
+                    <li>Café da manhã sem pressa</li>
+                    <li>Dia inteiro de passeio — o programa é surpresa</li>
+                    <li>Um momento especial pra comemorar seus 23 anos</li>
+                    <li>Jantar de aniversário (capricha no look!)</li>
+                  </ul>
+                </div>
+
+                <div class="day-block">
+                  <p class="when">Domingo · 10 de janeiro</p>
+                  <h4>Despedida</h4>
+                  <ul>
+                    <li>Manhã tranquila, sem despertador</li>
+                    <li>Último passeio antes de ir</li>
+                    <li>11h — saída do local e almoço no caminho</li>
+                    <li>Volta pra casa à tarde, com o coração cheio</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- O que levar -->
+              <div class="invite-section">
+                <div class="section-head">
+                  <h3>O que <em>levar</em></h3>
+                  <p class="pack-title">Mala da aniversariante</p>
+                  <p class="pack-count"><span id="pack-done">0</span> de 26</p>
+                  <p>Toque nos itens pra marcar o que já entrou na mala. A lista mistura itens de calor e de frio de propósito — é pra você não adivinhar o destino. Leva tudo, por via das dúvidas.</p>
+                </div>
+
+                <div class="pack-group">
+                  <h4>Roupas</h4>
+                  <ul class="pack-list">
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">2 ou 3 looks completos pro dia a dia</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Um look especial pro jantar de aniversário</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Um casaco ou jaqueta<small>vai que esfria à noite…</small></span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Roupas leves e fresquinhas<small>…ou vai que faz calorão</small></span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Pijama</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Roupa íntima e meias pra 3 dias</span></button></li>
+                  </ul>
+                </div>
+
+                <div class="pack-group">
+                  <h4>Calçados</h4>
+                  <ul class="pack-list">
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Tênis confortável pra caminhar bastante</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Chinelo ou sandália</span></button></li>
+                  </ul>
+                </div>
+
+                <div class="pack-group">
+                  <h4>Kit curinga — pra qualquer destino</h4>
+                  <ul class="pack-list">
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Roupa de banho<small>pode ser que precise. Ou não.</small></span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Protetor solar</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Repelente</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Óculos de sol</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Boné ou chapéu</span></button></li>
+                  </ul>
+                </div>
+
+                <div class="pack-group">
+                  <h4>Necessaire</h4>
+                  <ul class="pack-list">
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Escova e pasta de dente</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Shampoo, condicionador e sabonete</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Desodorante e perfume</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Maquiagem e escova de cabelo</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Remédios de uso pessoal</span></button></li>
+                  </ul>
+                </div>
+
+                <div class="pack-group">
+                  <h4>Documentos e eletrônicos</h4>
+                  <ul class="pack-list">
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Documento com foto</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Cartão e um dinheirinho</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Carregador do celular</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Fone de ouvido pra estrada</span></button></li>
+                  </ul>
+                </div>
+
+                <div class="pack-group">
+                  <h4>Pra nossa estadia</h4>
+                  <ul class="pack-list">
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Roupa de cama e coberta<small>o lugar não fornece — a gente leva</small></span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Toalhas<small>idem: leva a sua</small></span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Sacolinha pra roupa suja</span></button></li>
+                    <li><button type="button" class="pack-item" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="txt">Lanchinhos pra viagem</span></button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Curiosa, né? -->
+              <div class="curious">
+                <h3>Curiosa, <em>né?</em></h3>
+                <p>Existe um botão oficial pra tentar descobrir o destino antes da hora. Pode apertar — por sua conta e risco.</p>
+                <button class="btn ghost" id="btn-reveal" type="button">Revelar o destino</button>
+                <div class="reveal-hint" id="reveal-hint">Ok, uma pista: você vai amar. Só isso.</div>
+              </div>
+
+              <!-- Fechamento -->
+              <div class="closing">
+                <p>Prepara a mala, o sorriso e a curiosidade.<br />O resto é comigo.</p>
+                <p class="sign">Com amor, Gustavo</p>
               </div>
             </div>
 
@@ -546,32 +756,31 @@
           if (!sentOk) { sendAnswers(); }
         });
 
-        /* ---------- Confetti de corações ao aceitar ---------- */
-        function heartBurst(anchor) {
-          var phone = document.getElementById("phone");
-          var rect = anchor.getBoundingClientRect();
-          var phoneRect = phone.getBoundingClientRect();
-          var colors = ["#b23a5b", "#b98a2f", "#e0688a", "#8e2743"];
-          for (var i = 0; i < 22; i++) {
-            var s = document.createElement("span");
-            s.className = "heart-float";
-            s.textContent = "♥";
-            s.style.left = (rect.left - phoneRect.left + rect.width / 2 + (Math.random() * 160 - 80)) + "px";
-            s.style.top = (rect.top - phoneRect.top) + "px";
-            s.style.color = colors[i % colors.length];
-            s.style.fontSize = (14 + Math.random() * 18) + "px";
-            s.style.animationDelay = (Math.random() * 0.35) + "s";
-            phone.appendChild(s);
-            (function (el) { setTimeout(function () { el.remove(); }, 2400); })(s);
-          }
+        /* ---------- Checklist da mala: tocar marca/desmarca e conta ---------- */
+        var packItems = document.querySelectorAll(".pack-item");
+        var packDone = document.getElementById("pack-done");
+        function updatePackCount() {
+          var n = 0;
+          packItems.forEach(function (b) { if (b.classList.contains("done")) { n++; } });
+          if (packDone) { packDone.textContent = String(n); }
         }
-
-        document.getElementById("btn-accept").addEventListener("click", function () {
-          document.getElementById("accepted-msg").classList.add("show");
-          this.textContent = "Convite aceito!";
-          this.disabled = true;
-          heartBurst(this);
+        packItems.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            btn.classList.toggle("done");
+            btn.setAttribute("aria-pressed", btn.classList.contains("done") ? "true" : "false");
+            updatePackCount();
+          });
         });
+
+        /* ---------- Botão "Revelar o destino" ---------- */
+        var revealBtn = document.getElementById("btn-reveal");
+        var revealHint = document.getElementById("reveal-hint");
+        if (revealBtn && revealHint) {
+          revealBtn.addEventListener("click", function () {
+            revealHint.classList.add("show");
+            revealBtn.disabled = true;
+          });
+        }
 
       })();
     </script>
